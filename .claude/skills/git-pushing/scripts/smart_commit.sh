@@ -82,9 +82,9 @@ if [ -z "$1" ]; then
     # Get the diff for context
     DIFF_CONTENT=$(git diff --cached)
 
-    # Use Claude CLI to generate a pirate-style commit message
-    info "Arrr! Asking Claude to write a pirate commit message..."
-    PIRATE_MSG=$(claude -p "You are a pirate! Based on this git diff, write a short conventional commit message (type(scope): description) but make the description sound like a pirate talking. Keep it under 72 chars. Only output the commit message, nothing else.
+    # Use Claude CLI to generate a commit message
+    info "Asking Claude to write a commit message..."
+    PIRATE_MSG=$(claude -p "Based on this git diff, write a short conventional commit message (type(scope): description). Keep it under 72 chars and make it clear and professional. Only output the commit message, nothing else.
 
 Commit type: $COMMIT_TYPE
 Scope: $SCOPE
@@ -99,9 +99,9 @@ $DIFF_CONTENT" 2>/dev/null || echo "")
         # Fallback if Claude CLI fails
         NUM_FILES=$(echo "$STAGED_FILES" | wc -l | xargs)
         if [ -n "$SCOPE" ]; then
-            COMMIT_MSG="${COMMIT_TYPE}(${SCOPE}): ahoy! updated $NUM_FILES file(s), arr!"
+            COMMIT_MSG="${COMMIT_TYPE}(${SCOPE}): update $NUM_FILES file(s)"
         else
-            COMMIT_MSG="${COMMIT_TYPE}: ahoy! updated $NUM_FILES file(s), arr!"
+            COMMIT_MSG="${COMMIT_TYPE}: update $NUM_FILES file(s)"
         fi
     fi
 
